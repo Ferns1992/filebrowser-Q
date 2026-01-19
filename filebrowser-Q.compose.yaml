@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  filebrowser:
+    image: gtstef/filebrowser:latest
+    container_name: filebrowser
+    restart: unless-stopped
+    ports:
+      - "7999:80"
+    environment:
+      FILEBROWSER_CONFIG: /config/config.yaml
+    volumes:
+      - /mnt:/srv
+    configs:
+      - source: filebrowser_config
+        target: /config/config.yaml
+
+configs:
+  filebrowser_config:
+    content: |
+      server:
+        port: 80
+        baseURL: "/"
+        logging:
+          - levels: "info|warning|error"
+        sources:
+          - path: "/srv"
+            config:
+              defaultEnabled: true
+
+      userDefaults:
+        preview:
+          image: true
+          popup: true
+          video: false
+          office: false
+          highQuality: false
+        darkMode: true
+        disableSettings: false
+        singleClick: true
+        permissions:
+          admin: true
+          modify: true
+          share: true
+          api: true
